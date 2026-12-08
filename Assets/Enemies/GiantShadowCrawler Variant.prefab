@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &4662959129511360523
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7626662559926023749, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: attackDamage
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023749, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: attackSize.x
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023749, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: attackSize.y
+      value: 3.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023749, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: attackCooldown
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023770, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: moveSpeed
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023770, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: attackRange
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023771, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023771, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023771, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023771, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023771, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023771, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023771, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023771, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023771, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023771, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023771, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023771, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023771, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023774, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: isBoss
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023774, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: maxHealth
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023774, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: knockbackResistance
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626662559926023775, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
+      propertyPath: m_Name
+      value: GiantShadowCrawler
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5a18178009352b2439d39d1fdeeeb7d1, type: 3}
