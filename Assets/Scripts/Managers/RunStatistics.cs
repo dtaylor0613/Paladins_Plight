@@ -15,7 +15,8 @@ public static class RunStatistics
     public static int FireballLevel { get; private set; }
     public static float FireballDamage { get; private set; }
 
-    private const float initialFireballDamage = 10f;
+    // Starting fireball damage
+    private const float initialFireballDamage = 20f;
 
     // Memory Fragment rewards
     private const int enemyReward = 1;
@@ -97,12 +98,14 @@ public static class RunStatistics
 
         FireballLevel++;
 
+        // First selection unlocks fireballs
         if (FireballLevel == 1)
         {
             FireballDamage = initialFireballDamage;
         }
         else
         {
+            // Additional selections increase damage
             FireballDamage +=
                 Mathf.Max(0f, damageIncrease);
         }
@@ -115,6 +118,7 @@ public static class RunStatistics
 
     public static void FinishRun(bool victory)
     {
+        // Prevent duplicate rewards
         if (RunFinished)
             return;
 
@@ -126,6 +130,7 @@ public static class RunStatistics
             MemoryFragmentsEarned += victoryReward;
         }
 
+        // Permanently save earned currency
         PlayerProgression.AddMemoryFragments(
             MemoryFragmentsEarned
         );

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class FireballProjectile : MonoBehaviour
 {
@@ -15,6 +16,10 @@ public class FireballProjectile : MonoBehaviour
     private bool initialized;
     private bool finished;
 
+    // Track enemies already damaged by this fireball
+    private HashSet<EnemyHealth> hitEnemies =
+        new HashSet<EnemyHealth>();
+
     public void Initialize(
         Vector2 fireDirection,
         float fireDamage,
@@ -26,6 +31,8 @@ public class FireballProjectile : MonoBehaviour
 
         remainingLifetime = lifetime;
         initialized = true;
+
+        hitEnemies.Clear();
 
         // Face the direction of movement
         SpriteRenderer spriteRenderer =
@@ -73,11 +80,10 @@ public class FireballProjectile : MonoBehaviour
         foreach (Collider2D enemyCollider
                  in overlappingEnemies)
         {
-            if (TryDamageEnemy(enemyCollider))
-                return;
+            TryDamageEnemy(enemyCollider);
         }
 
-        // Check for enemies along the movement path
+        // Check all enemies along the movement path
         RaycastHit2D[] hits = Physics2D.CircleCastAll(
             startPosition,
             hitRadius,
@@ -88,25 +94,29 @@ public class FireballProjectile : MonoBehaviour
 
         foreach (RaycastHit2D hit in hits)
         {
-            if (TryDamageEnemy(hit.collider))
-                return;
+            TryDamageEnemy(hit.collider);
         }
 
-        // Move the fireball
+        // Continue moving even after hitting enemies
         transform.position +=
             (Vector3)(direction * moveDistance);
     }
 
-    bool TryDamageEnemy(Collider2D enemyCollider)
+    void TryDamageEnemy(Collider2D enemyCollider)
     {
         if (enemyCollider == null)
-            return false;
+            return;
 
         EnemyHealth enemyHealth =
             enemyCollider.GetComponentInParent<EnemyHealth>();
 
         if (enemyHealth == null || enemyHealth.IsDead)
-            return false;
+            return;
+
+        // Prevent the same fireball from damaging
+        // an individual enemy multiple times
+        if (!hitEnemies.Add(enemyHealth))
+            return;
 
         // Apply damage using the existing health system
         enemyHealth.TakeDamage(
@@ -114,10 +124,7 @@ public class FireballProjectile : MonoBehaviour
             direction.x > 0f ? 1 : -1
         );
 
-        // Fireballs disappear after hitting an enemy
-        DestroyProjectile();
-
-        return true;
+        // Do not destroy the projectile on impact
     }
 
     void DestroyProjectile()

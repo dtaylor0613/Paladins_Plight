@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: DivineFlame
   m_EditorClassIdentifier: 
   powerUpName: Divine Flame
-  description: Launch Fireballs in both directions every 3 seconds / increase fireball
-    damage by 5.
+  description: Launch Fireballs in both directions periodically / increase fireball
+    damage by 10.
   icon: {fileID: 21300000, guid: 5126c777ea226114ab6e5bc681d77ecf, type: 3}
   powerUpType: 6
   effectAmount: 5
