@@ -7,28 +7,23 @@ public enum PowerUpType
     MovementSpeed,
     AttackSpeed,
     Heal,
-    DashCooldown
+    DashCooldown,
+    Fireball
 }
 
 [CreateAssetMenu(
     fileName = "NewPowerUp",
-    menuName = "Paladin's Plight/Power-Up"
-)]
+    menuName = "Paladin's Plight/Power-Up")]
 public class PowerUpData : ScriptableObject
 {
-    [Header("Power-Up Information")]
-
     public string powerUpName;
 
-    [TextArea(2, 5)]
+    [TextArea]
     public string description;
 
     public Sprite icon;
 
-    [Header("Power-Up Effect")]
-
     public PowerUpType powerUpType;
 
-    [Min(0f)]
     public float effectAmount;
 }

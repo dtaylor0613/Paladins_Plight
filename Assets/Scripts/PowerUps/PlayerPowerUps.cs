@@ -8,26 +8,36 @@ public class PlayerPowerUps : MonoBehaviour
     public PlayerCombat playerCombat;
     public PlayerHealth playerHealth;
 
-    [Header("Run Statistics")]
+    [Header("Power-Up Information")]
     public int powerUpsCollected = 0;
 
     void Awake()
     {
         if (playerMovement == null)
-            playerMovement = GetComponent<PlayerMovement>();
+        {
+            playerMovement =
+                GetComponent<PlayerMovement>();
+        }
 
         if (playerCombat == null)
-            playerCombat = GetComponent<PlayerCombat>();
+        {
+            playerCombat =
+                GetComponent<PlayerCombat>();
+        }
 
         if (playerHealth == null)
-            playerHealth = GetComponent<PlayerHealth>();
+        {
+            playerHealth =
+                GetComponent<PlayerHealth>();
+        }
     }
 
     void OnEnable()
     {
         if (powerUpManager != null)
         {
-            powerUpManager.OnPowerUpSelected += ApplyPowerUp;
+            powerUpManager.OnPowerUpSelected +=
+                ApplyPowerUp;
         }
     }
 
@@ -35,7 +45,8 @@ public class PlayerPowerUps : MonoBehaviour
     {
         if (powerUpManager != null)
         {
-            powerUpManager.OnPowerUpSelected -= ApplyPowerUp;
+            powerUpManager.OnPowerUpSelected -=
+                ApplyPowerUp;
         }
     }
 
@@ -48,78 +59,69 @@ public class PlayerPowerUps : MonoBehaviour
             return;
         }
 
-        float amount = powerUp.effectAmount;
-        float percentage = amount / 100f;
+        float percentage =
+            powerUp.effectAmount / 100f;
 
         switch (powerUp.powerUpType)
         {
+            // Increase attack damage
             case PowerUpType.AttackDamage:
 
                 playerCombat.attackDamage *=
                     1f + percentage;
 
-                Debug.Log(
-                    "Attack Damage: " +
-                    playerCombat.attackDamage
-                );
-
                 break;
 
+            // Increase maximum health
             case PowerUpType.MaxHealth:
 
-                playerHealth.maxHealth += amount;
-                playerHealth.Heal(amount);
+                playerHealth.maxHealth +=
+                    powerUp.effectAmount;
 
-                Debug.Log(
-                    "Maximum Health: " +
-                    playerHealth.maxHealth
+                playerHealth.Heal(
+                    powerUp.effectAmount
                 );
 
                 break;
 
+            // Increase movement speed
             case PowerUpType.MovementSpeed:
 
                 playerMovement.moveSpeed *=
                     1f + percentage;
 
-                Debug.Log(
-                    "Movement Speed: " +
-                    playerMovement.moveSpeed
-                );
-
                 break;
 
+            // Increase attack speed
             case PowerUpType.AttackSpeed:
 
                 playerCombat.attackSpeedMultiplier *=
                     1f + percentage;
 
-                Debug.Log(
-                    "Attack Speed Multiplier: " +
-                    playerCombat.attackSpeedMultiplier
-                );
-
                 break;
 
+            // Restore health
             case PowerUpType.Heal:
 
-                playerHealth.Heal(amount);
-
-                Debug.Log(
-                    "Current Health: " +
-                    playerHealth.currentHealth
+                playerHealth.Heal(
+                    powerUp.effectAmount
                 );
 
                 break;
 
+            // Reduce dash cooldown
             case PowerUpType.DashCooldown:
 
                 playerMovement.dashCooldown *=
                     1f - Mathf.Clamp01(percentage);
 
-                Debug.Log(
-                    "Dash Cooldown: " +
-                    playerMovement.dashCooldown
+                break;
+
+            // Unlock or strengthen automatic fireballs
+            case PowerUpType.Fireball:
+
+                RunStatistics.RecordFireballBlessing(
+                    powerUp.effectAmount
                 );
 
                 break;
@@ -128,9 +130,9 @@ public class PlayerPowerUps : MonoBehaviour
         powerUpsCollected++;
 
         Debug.Log(
-            "Power-Up Applied: " +
+            "Blessing collected: " +
             powerUp.powerUpName +
-            " | Total Collected: " +
+            "\nTotal Blessings: " +
             powerUpsCollected
         );
     }

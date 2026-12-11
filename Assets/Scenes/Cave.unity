@@ -5782,6 +5782,7 @@ GameObject:
   - component: {fileID: 416017500}
   - component: {fileID: 416017501}
   - component: {fileID: 416017502}
+  - component: {fileID: 416017503}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -5956,6 +5957,28 @@ MonoBehaviour:
   playerCombat: {fileID: 416017499}
   playerHealth: {fileID: 416017500}
   powerUpsCollected: 0
+--- !u!114 &416017503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 416017494}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6698a10746519f249bf0ef1b9dfe5c5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fireballPrefab: {fileID: 627269388727081308, guid: 464ae5ce758be414faf4327d28172557, type: 3}
+  fireInterval: 3
+  spawnHeight: 0.65
+  horizontalOffset: 0.35
+  playerHealth: {fileID: 416017500}
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  fireballDamage: 0
+  fireballsUnlocked: 0
 --- !u!1 &422440176
 GameObject:
   m_ObjectHideFlags: 0
@@ -7399,6 +7422,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a3846c4d509150447bd02e1bd393bcdc, type: 2}
   - {fileID: 11400000, guid: 5ce12c61c1c6ff84487118b8ad47c1a2, type: 2}
   - {fileID: 11400000, guid: 9ce67a0e06543254db97cf3296f10609, type: 2}
+  - {fileID: 11400000, guid: b1c684474c085304b8ef9c7f30fa2145, type: 2}
   powerUpPanel: {fileID: 1766513610}
   powerUpCards:
   - {fileID: 1956570802}

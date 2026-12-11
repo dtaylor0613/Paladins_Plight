@@ -11,6 +11,12 @@ public static class RunStatistics
     public static bool WasVictorious { get; private set; }
     public static bool RunFinished { get; private set; }
 
+    // Fireball blessing statistics
+    public static int FireballLevel { get; private set; }
+    public static float FireballDamage { get; private set; }
+
+    private const float initialFireballDamage = 10f;
+
     // Memory Fragment rewards
     private const int enemyReward = 1;
     private const int waveReward = 5;
@@ -18,7 +24,6 @@ public static class RunStatistics
     private const int caveBossReward = 50;
     private const int victoryReward = 100;
 
-    // Reset statistics when entering Play Mode
     [RuntimeInitializeOnLoadMethod(
         RuntimeInitializeLoadType.SubsystemRegistration)]
     public static void BeginRun()
@@ -31,6 +36,10 @@ public static class RunStatistics
 
         WasVictorious = false;
         RunFinished = false;
+
+        // Reset fireball upgrades for a new run
+        FireballLevel = 0;
+        FireballDamage = 0f;
     }
 
     public static void RecordWaveStarted(int wave)
@@ -79,9 +88,33 @@ public static class RunStatistics
         BlessingsCollected = amount;
     }
 
+    // Unlock or upgrade automatic fireballs
+    public static void RecordFireballBlessing(
+        float damageIncrease)
+    {
+        if (RunFinished)
+            return;
+
+        FireballLevel++;
+
+        if (FireballLevel == 1)
+        {
+            FireballDamage = initialFireballDamage;
+        }
+        else
+        {
+            FireballDamage +=
+                Mathf.Max(0f, damageIncrease);
+        }
+
+        Debug.Log(
+            "Divine Flame Level: " + FireballLevel +
+            "\nFireball Damage: " + FireballDamage
+        );
+    }
+
     public static void FinishRun(bool victory)
     {
-        // Prevent duplicate rewards
         if (RunFinished)
             return;
 
@@ -93,7 +126,6 @@ public static class RunStatistics
             MemoryFragmentsEarned += victoryReward;
         }
 
-        // Permanently save earned currency
         PlayerProgression.AddMemoryFragments(
             MemoryFragmentsEarned
         );
